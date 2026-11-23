@@ -43,6 +43,8 @@ flowchart TD
 | `Features` | Screens, drafts, the router | Domain, Persistence, Services, DesignSystem, SwiftUI |
 | App target | Entry point, `ModelContainer` setup, wiring into the Environment, assets, entitlements | Everything above |
 
+Every module may also import Foundation.
+
 ## Data
 
 ### Model
@@ -72,8 +74,12 @@ erDiagram
 - Dates without a time are stored as `yyyymmdd` integers, months as `yyyymm`, and enumerations as `String` raw values.
   Days and months always use the Gregorian calendar, whatever calendar the user has chosen
   ([ADR-0013](adr/0013-gregorian-days.md)).
-- Names, notes, amounts and what identifies a category (seed key, icon, color) are end-to-end encrypted in iCloud.
+- Names, notes, amounts, seed keys, and a category's icon and color are end-to-end encrypted in iCloud.
 - Everything else the screens show (balance, spending, statuses, pending items, projections) is calculated.
+- A record is left out, with the records under it, only when a value calculations need can't be read, such as a
+  currency code from a newer version of Finlark. Other values that can't be read count as unknown. A recurring template or
+  a category's plan that includes a left-out record is left out whole
+  ([ADR-0016](adr/0016-unreadable-stored-values.md)).
 
 ### Reading
 
@@ -92,6 +98,10 @@ View → draft (if the screen edits) → use case → Domain rules → models ch
 - A screen that edits several fields keeps them in an `@Observable` draft holding plain values. The draft checks
   Domain rules while the user edits and passes the result to a use case.
 - The app target creates the use cases and puts them in the SwiftUI Environment.
+- Model property setters are visible only inside Persistence, as
+  [ADR-0002](adr/0002-domain-logic-and-swiftdata.md) asks where Swift allows it, and so are model initializers. The
+  compiler stops other modules from creating or changing models. Deleting a model can't be restricted that way, and is
+  checked in code review (rule 2).
 
 ### Money
 
@@ -151,7 +161,7 @@ measurement shows that it must ([ADR-0006](adr/0006-concurrency.md)).
 |---|---|
 | Domain unit tests | Every rule, including the requirements' own examples |
 | Draft and router tests | Draft validation, which screen a route opens |
-| Persistence integration tests | Use cases, the duplicate cleanup step, migrations, on an in-memory store |
+| Persistence integration tests | Use cases, the duplicate cleanup step, migrations, money round trips and reading stored values, on an in-memory store |
 | UI smoke tests | Onboarding, add an expense, split and repay, confirm a pending item |
 | Manual, before each release | iCloud sync, App Lock, notifications, accessibility and appearance, and a run on iOS 26, because CI tests on iOS 27 |
 
@@ -186,7 +196,7 @@ Swift Testing for everything except UI tests, which use XCUITest ([ADR-0007](adr
 
 Check these in every code review:
 
-1. No module imports outside its row in [Modules](#modules).
+1. No module imports outside its row in [Modules](#modules), except the Foundation framework.
 2. Views never insert, change or delete models. Writes go through use cases.
 3. Money is `Decimal` in Domain and `Int64` minor units in the store. Never `Double` or `Float`.
 4. Domain never reads the clock or the time zone itself. They're passed in. Stored days and months, and Domain's `Day`
