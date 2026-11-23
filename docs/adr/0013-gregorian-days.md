@@ -1,6 +1,7 @@
 # ADR-0013: Stored days are Gregorian, and Domain takes a time zone instead of a calendar
 
-Status: **Accepted** (2026-11-18) · Ticket: FIN-18 · Requirements: NFR-004, NFR-009
+Status: **Accepted** (2026-11-18) · Ticket: FIN-18 · Requirements: NFR-004, NFR-009 · Refined by:
+[ADR-0016](0016-unreadable-stored-values.md)
 
 ## Context
 
