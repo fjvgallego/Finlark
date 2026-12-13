@@ -95,8 +95,9 @@ Every monthly calculation goes through Domain's period type, so a custom month s
 
 ### Sync and the store
 
-- The store lives in an App Group container and syncs to the CloudKit private database
-  ([ADR-0009](adr/0009-store-location.md)).
+- From v1.0 the store lives in an App Group container and syncs to the CloudKit private database
+  ([ADR-0009](adr/0009-store-location.md)). Until FIN-20 moves it there and turns on CloudKit, the store is at
+  SwiftData's default location and doesn't sync.
 - Pending items are calculated from recurring templates, not stored. Occurrence records (confirm and skip) are keyed by
   the template's ID and the occurrence date, and duplicates are cleaned up the same way on every device. Default data
   has a seed key, and two setups meeting through iCloud lead to the ONB-005 choice, never a silent merge
@@ -138,6 +139,9 @@ measurement shows that it must ([ADR-0006](adr/0006-concurrency.md)).
 | Persistence integration tests | Use cases, the duplicate cleanup step, migrations, on an in-memory store |
 | UI smoke tests | Onboarding, add an expense, set a plan, confirm a pending item |
 | Manual, before each release | iCloud sync, notifications, accessibility and appearance, and a run on iOS 26, because CI tests on iOS 27 |
+
+UI smoke tests launch the app with `-inMemoryStore`, so it starts on an empty store that's kept in memory and never
+written to disk. Only debug builds read the argument ([ADR-0007](adr/0007-testing-strategy.md)).
 
 Swift Testing for everything except UI tests, which use XCUITest ([ADR-0007](adr/0007-testing-strategy.md), NFR-009).
 
