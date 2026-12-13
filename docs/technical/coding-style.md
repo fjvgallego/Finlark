@@ -70,9 +70,19 @@ that state stays at the edges.
 
 ## Files
 
-- One main type per file, named after it. Small private helpers can share the file.
+- One main type per file, named after it. A small private helper that isn't a view can share the file of the one type
+  that uses it.
 - Protocol conformances go in extensions.
-- Features is grouped by feature (`Features/History/`), and the other modules by concept.
+- Features is grouped by feature (`Features/Onboarding/`), and the other modules by concept. Inside a feature:
+  - the screen, its draft and its other types sit at the feature's top level, and the screen's subviews go in
+    `Components/`;
+  - each step of a multi-step flow has its own folder in `Pages/` (`Pages/Currency/`), holding the page, any sheet
+    opened from it (even when the screen presents it), and their subviews in its own `Components/`.
+- A subview goes in its own file, nested in an extension of the screen, page or sheet it belongs to, and so does a
+  subview's own subview (`OnboardingScreen+BackButton.swift`, used by `TopBar`). The file is named
+  `Parent+Subview.swift` (`OnboardingScreen+TopBar.swift`). Its name leaves out what the parent's name already
+  says (`TopBar`, not `OnboardingTopBar`). A view that several pages share is a top-level type in the feature's
+  `Components/`.
 - `// MARK: -` separates the sections of a long file.
 
 ## Access control
@@ -103,6 +113,22 @@ that state stays at the edges.
 - System components first, then DesignSystem's. Colors, fonts, spacing and corner radii come from DesignSystem, never
   literals in Features.
 - Fonts scale with Dynamic Type: text styles or DesignSystem fonts, never fixed sizes.
+- In a view builder, a blank line separates views at the same level, so each one reads on its own. A view's modifiers
+  stay attached to it, with no blank line:
+
+  ```swift
+  VStack(spacing: Spacing.medium) {
+      Image(systemName: symbol)
+          .font(.largeTitle)
+
+      title
+          .font(.title.bold())
+
+      message
+          .font(.subheadline)
+  }
+  ```
+
 - Every screen and reusable component has `#Preview`s in light, dark, an accessibility text size, and Spanish.
 
 ## Localization
