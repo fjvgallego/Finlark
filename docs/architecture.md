@@ -22,7 +22,7 @@ All code except the app's entry point lives in a local Swift package, `Packages/
 
 The one exception is `Finlark/DesignExplorations/`: the FIN-9 designs, kept in the app target as reference code so
 their previews keep working. Nothing in the app uses them, the rules on this page don't apply to them, and each one
-is deleted when its screen is implemented in `Features`.
+is deleted once every screen it shows is implemented in `Features`.
 
 ```mermaid
 flowchart TD
@@ -42,7 +42,7 @@ flowchart TD
 | `Persistence` | `@Model` types, versioned schemas and migrations, use cases, the duplicate cleanup step | Domain, Foundation, SwiftData, os |
 | `Services` | Notifications, App Lock (from 1.5), iCloud account status, per-device settings | Domain, Persistence, UserNotifications, LocalAuthentication, CloudKit |
 | `DesignSystem` | Components, styles and design tokens, with no knowledge of the domain | SwiftUI |
-| `Features` | Screens, drafts, the router | Domain, Persistence, Services, DesignSystem, SwiftUI |
+| `Features` | Screens, drafts, the router | Domain, Persistence, Services, DesignSystem, Foundation, Observation, SwiftData (for `@Query`, and in-memory containers for previews), SwiftUI |
 | App target | Entry point, `ModelContainer` setup, wiring into the Environment, assets, entitlements | Everything above |
 
 ## Data

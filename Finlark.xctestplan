@@ -25,6 +25,13 @@
         "identifier" : "PersistenceTests",
         "name" : "PersistenceTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/FinlarkKit",
+        "identifier" : "FeaturesTests",
+        "name" : "FeaturesTests"
+      }
     }
   ],
   "version" : 1

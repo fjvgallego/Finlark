@@ -38,10 +38,12 @@ let package = Package(
         .target(
             name: "Features",
             dependencies: ["Domain", "Persistence", "Services", "DesignSystem"],
+            resources: [.process("Resources")],
             swiftSettings: mainActorSettings
         ),
         .testTarget(name: "DomainTests", dependencies: ["Domain"], swiftSettings: sharedSettings),
         .testTarget(name: "PersistenceTests", dependencies: ["Persistence"], swiftSettings: mainActorSettings),
+        .testTarget(name: "FeaturesTests", dependencies: ["Features"], swiftSettings: mainActorSettings),
     ],
     swiftLanguageModes: [.v6]
 )

@@ -1,30 +1,40 @@
+import Persistence
+import SwiftData
 import SwiftUI
 
-/// The app's first screen. A placeholder until the tab bar and the router exist (ADR-0008).
+// Onboarding until an account exists, then what onboarding saved. FIN-22 replaces the summary with the tab bar.
 public struct RootScreen: View {
+    @Query private var accounts: [Account]
+
     public init() {}
 
     public var body: some View {
-        Text(verbatim: "Finlark")
-            .font(.largeTitle)
+        Group {
+            if let account = accounts.first {
+                SetupSummaryScreen(account: account)
+                    .transition(.opacity)
+            } else {
+                OnboardingScreen()
+            }
+        }
+        .animation(.smooth(duration: 0.4), value: accounts.isEmpty)
     }
 }
 
-#Preview("Light") {
-    RootScreen()
-}
+#if DEBUG
+    #Preview("Light") {
+        PreviewStore { RootScreen() }
+    }
 
-#Preview("Dark") {
-    RootScreen()
-        .preferredColorScheme(.dark)
-}
+    #Preview("Dark") {
+        PreviewStore { RootScreen() }.preferredColorScheme(.dark)
+    }
 
-#Preview("Accessibility size") {
-    RootScreen()
-        .dynamicTypeSize(.accessibility3)
-}
+    #Preview("Accessibility size") {
+        PreviewStore { RootScreen() }.dynamicTypeSize(.accessibility3)
+    }
 
-#Preview("Spanish") {
-    RootScreen()
-        .environment(\.locale, Locale(identifier: "es"))
-}
+    #Preview("Spanish") {
+        PreviewStore { RootScreen() }.environment(\.locale, Locale(identifier: "es"))
+    }
+#endif

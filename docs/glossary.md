@@ -6,6 +6,7 @@ Domain terms used across docs, code and tickets. Code identifiers should use the
 |---|---|
 | **Account** | A place where the user's money lives. v1 has exactly one, created at onboarding. It stores the home currency's code. |
 | **Starting balance** | The amount in an account when the user starts using Finlark. |
+| **Overdrawn** | An account whose balance is below zero. ONB-002 allows a negative starting balance, so an account can start overdrawn. |
 | **Balance** | The money currently in the account: starting balance + income − expenses (full amount paid). From 2.0, plus repayments received. Not physical cash. |
 | **Transaction** | A single money movement entered by the user: an *expense* or an *income*. Has amount, date, category and an optional note. The amount is in the home currency. |
 | **Expense** | A transaction where the user paid money. Lowers the balance by the full amount paid. |
