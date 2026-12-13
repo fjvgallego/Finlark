@@ -22,7 +22,7 @@ All code except the app's entry point lives in a local Swift package, `Packages/
 
 The one exception is `Finlark/DesignExplorations/`: the FIN-9 designs, kept in the app target as reference code so
 their previews keep working. Nothing in the app uses them, the rules on this page don't apply to them, and each one
-is deleted when its screen is implemented in `Features`.
+is deleted once every screen it shows is implemented in `Features`.
 
 ```mermaid
 flowchart TD
@@ -39,10 +39,10 @@ flowchart TD
 | Module | Owns | May import |
 |---|---|---|
 | `Domain` | Value types and pure rules: money, periods, projection, recurrence dates, which notifications should exist | Foundation |
-| `Persistence` | `@Model` types, versioned schemas and migrations, use cases, the duplicate cleanup step | Domain, SwiftData |
+| `Persistence` | `@Model` types, versioned schemas and migrations, use cases, the duplicate cleanup step | Domain, Foundation, SwiftData, os |
 | `Services` | Notifications, App Lock (from 1.5), iCloud account status, per-device settings | Domain, Persistence, UserNotifications, LocalAuthentication, CloudKit |
 | `DesignSystem` | Components, styles and design tokens, with no knowledge of the domain | SwiftUI |
-| `Features` | Screens, drafts, the router | Domain, Persistence, Services, DesignSystem, SwiftUI |
+| `Features` | Screens, drafts, the router | Domain, Persistence, Services, DesignSystem, Foundation, Observation, SwiftData (for `@Query`, and in-memory containers for previews), SwiftUI |
 | App target | Entry point, `ModelContainer` setup, wiring into the Environment, assets, entitlements | Everything above |
 
 ## Data
@@ -95,8 +95,9 @@ Every monthly calculation goes through Domain's period type, so a custom month s
 
 ### Sync and the store
 
-- The store lives in an App Group container and syncs to the CloudKit private database
-  ([ADR-0009](adr/0009-store-location.md)).
+- From v1.0 the store lives in an App Group container and syncs to the CloudKit private database
+  ([ADR-0009](adr/0009-store-location.md)). Until FIN-20 moves it there and turns on CloudKit, the store is at
+  SwiftData's default location and doesn't sync.
 - Pending items are calculated from recurring templates, not stored. Occurrence records (confirm and skip) are keyed by
   the template's ID and the occurrence date, and duplicates are cleaned up the same way on every device. Default data
   has a seed key, and two setups meeting through iCloud lead to the ONB-005 choice, never a silent merge
@@ -138,6 +139,9 @@ measurement shows that it must ([ADR-0006](adr/0006-concurrency.md)).
 | Persistence integration tests | Use cases, the duplicate cleanup step, migrations, on an in-memory store |
 | UI smoke tests | Onboarding, add an expense, set a plan, confirm a pending item |
 | Manual, before each release | iCloud sync, notifications, accessibility and appearance, and a run on iOS 26, because CI tests on iOS 27 |
+
+UI smoke tests launch the app with `-inMemoryStore`, so it starts on an empty store that's kept in memory and never
+written to disk. Only debug builds read the argument ([ADR-0007](adr/0007-testing-strategy.md)).
 
 Swift Testing for everything except UI tests, which use XCUITest ([ADR-0007](adr/0007-testing-strategy.md), NFR-009).
 

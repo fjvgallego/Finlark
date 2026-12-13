@@ -14,20 +14,54 @@
 		09A61F043093B000009DFD58 /* Features in Frameworks */ = {isa = PBXBuildFile; productRef = 09A61F143093B000009DFD58 /* Features */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		09A620013093C000009DFD58 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 09A60FB03093A2A8009DFD58 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 09A60FB73093A2A8009DFD58;
+			remoteInfo = Finlark;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		09A620023093C000009DFD58 /* FinlarkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinlarkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		09A60FB83093A2A8009DFD58 /* Finlark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Finlark.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		09A61F303093B000009DFD58 /* FinlarkKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FinlarkKit; path = Packages/FinlarkKit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		09F9633230B4697B00CC9019 /* Exceptions for "Finlark" folder in "Finlark" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 09A60FB73093A2A8009DFD58 /* Finlark */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		09A620033093C000009DFD58 /* FinlarkUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FinlarkUITests;
+			sourceTree = "<group>";
+		};
 		09A60FBA3093A2A8009DFD58 /* Finlark */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				09F9633230B4697B00CC9019 /* Exceptions for "Finlark" folder in "Finlark" target */,
+			);
 			path = Finlark;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		09A620043093C000009DFD58 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 		09A60FB53093A2A8009DFD58 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -46,6 +80,7 @@
 			children = (
 				09A60FBA3093A2A8009DFD58 /* Finlark */,
 				09A61F303093B000009DFD58 /* FinlarkKit */,
+				09A620033093C000009DFD58 /* FinlarkUITests */,
 				09A60FB93093A2A8009DFD58 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				09A60FB83093A2A8009DFD58 /* Finlark.app */,
+				09A620023093C000009DFD58 /* FinlarkUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -86,6 +122,27 @@
 			productReference = 09A60FB83093A2A8009DFD58 /* Finlark.app */;
 			productType = "com.apple.product-type.application";
 		};
+		09A620073093C000009DFD58 /* FinlarkUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 09A6200B3093C000009DFD58 /* Build configuration list for PBXNativeTarget "FinlarkUITests" */;
+			buildPhases = (
+				09A620053093C000009DFD58 /* Sources */,
+				09A620043093C000009DFD58 /* Frameworks */,
+				09A620063093C000009DFD58 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				09A620083093C000009DFD58 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				09A620033093C000009DFD58 /* FinlarkUITests */,
+			);
+			name = FinlarkUITests;
+			productName = FinlarkUITests;
+			productReference = 09A620023093C000009DFD58 /* FinlarkUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -99,6 +156,10 @@
 					09A60FB73093A2A8009DFD58 = {
 						CreatedOnToolsVersion = 27.1;
 					};
+					09A620073093C000009DFD58 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 09A60FB73093A2A8009DFD58;
+					};
 				};
 			};
 			buildConfigurationList = 09A60FB33093A2A8009DFD58 /* Build configuration list for PBXProject "Finlark" */;
@@ -106,6 +167,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				es,
 				Base,
 			);
 			mainGroup = 09A60FAF3093A2A8009DFD58;
@@ -116,11 +178,17 @@
 			projectRoot = "";
 			targets = (
 				09A60FB73093A2A8009DFD58 /* Finlark */,
+				09A620073093C000009DFD58 /* FinlarkUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		09A620063093C000009DFD58 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 		09A60FB63093A2A8009DFD58 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
@@ -129,12 +197,25 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		09A620053093C000009DFD58 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 		09A60FB43093A2A8009DFD58 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
 			);
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		09A620083093C000009DFD58 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 09A60FB73093A2A8009DFD58 /* Finlark */;
+			targetProxy = 09A620013093C000009DFD58 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		09A60FC33093A2AA009DFD58 /* Debug configuration for PBXProject "Finlark" */ = {
@@ -268,6 +349,7 @@
 				DEVELOPMENT_TEAM = MJWN87DYML;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Finlark/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -299,6 +381,7 @@
 				DEVELOPMENT_TEAM = MJWN87DYML;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Finlark/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -320,6 +403,44 @@
 			};
 			name = Release;
 		};
+		09A620093093C000009DFD58 /* Debug configuration for PBXNativeTarget "FinlarkUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MJWN87DYML;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjvgallego.FinlarkUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Finlark;
+			};
+			name = Debug;
+		};
+		09A6200A3093C000009DFD58 /* Release configuration for PBXNativeTarget "FinlarkUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MJWN87DYML;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjvgallego.FinlarkUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Finlark;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -336,6 +457,14 @@
 			buildConfigurations = (
 				09A60FC63093A2AA009DFD58 /* Debug configuration for PBXNativeTarget "Finlark" */,
 				09A60FC73093A2AA009DFD58 /* Release configuration for PBXNativeTarget "Finlark" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		09A6200B3093C000009DFD58 /* Build configuration list for PBXNativeTarget "FinlarkUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				09A620093093C000009DFD58 /* Debug configuration for PBXNativeTarget "FinlarkUITests" */,
+				09A6200A3093C000009DFD58 /* Release configuration for PBXNativeTarget "FinlarkUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};

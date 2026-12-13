@@ -1,8 +1,9 @@
 # Design
 
 The design chosen in FIN-9 for each screen, including screens that moved to later releases (marked in the table). This page says **what** was chosen. The screens themselves are SwiftUI
-code in `Finlark/DesignExplorations/`, with previews, until each one is implemented in `Features` and its
-exploration is deleted ([architecture.md](../architecture.md#modules)). Every variant, including the ones not chosen,
+code in `Finlark/DesignExplorations/`, with previews, until every screen it shows is implemented in `Features` and its
+exploration is deleted ([architecture.md](../architecture.md#modules)). Onboarding's stays until ONB-005's restore
+screens are built. Every variant, including the ones not chosen,
 is kept on the `archive/FIN-9-design-explorations` branch, which is never merged
 ([git-workflow.md](../technical/git-workflow.md#branches)).
 
@@ -45,12 +46,12 @@ A tab bar with Home, History and Settings, with screens pushed from them and she
 | Categories | **Velvet** | CAT-001…003 | A three-column grid of glass tiles with a big icon, the name and how many transactions use it. Archived categories follow in gray, with Unarchive on long press. One type at a time. | Chosen |
 | Settings | **Leyden** | SET-001, ACC-002, SEC-003 | Gouda's layout: a glass tile per group with the controls inside it, and Delete All Data alone at the end in red glass. Leyden adds the next occurrence under Recurring ("Veggie box · In 3 days"). | Chosen |
 | App Lock | **Clove** | 1.5 (withdrawn SEC-001, SEC-002, A-14) | The brand gradient as the lock screen and the app-switcher cover. Face ID is asked as soon as the app opens. On an iPhone without a passcode the app opens without asking, and App Lock is disabled. | Chosen for 1.5 |
-| Onboarding | **Yawl** | ONB-001, ONB-002, ONB-004, ONB-005 | Every step on the brand gradient, in white with glass controls, sliding in place under step dots. The currency list opens in a sheet. The starting balance can be left empty. When iCloud data arrives after *Continue as New User*, the user chooses between it and this setup (ONB-005). | Chosen |
+| Onboarding | **Yawl** | ONB-001, ONB-002, ONB-004, ONB-005 | Every step on the brand gradient, in white with glass controls, sliding in place under step dots. The currency list opens in a sheet. The starting balance can be left empty, and an *Overdrawn* switch makes it negative. When iCloud data arrives after *Continue as New User*, the user chooses between it and this setup (ONB-005). | Chosen |
 
 ## Default categories
 
 Appendix A of the [requirements](../requirements/v1.md#appendix-a-default-categories) leaves icons and colors to UI
-design. These are the explorations' proposals. *To confirm.*
+design. The owner confirmed these in FIN-24.
 
 | Category | SF Symbol | Color |
 |---|---|---|

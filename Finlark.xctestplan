@@ -25,6 +25,20 @@
         "identifier" : "PersistenceTests",
         "name" : "PersistenceTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/FinlarkKit",
+        "identifier" : "FeaturesTests",
+        "name" : "FeaturesTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Finlark.xcodeproj",
+        "identifier" : "09A620073093C000009DFD58",
+        "name" : "FinlarkUITests"
+      }
     }
   ],
   "version" : 1
