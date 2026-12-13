@@ -39,7 +39,7 @@ flowchart TD
 | Module | Owns | May import |
 |---|---|---|
 | `Domain` | Value types and pure rules: money, periods, projection, recurrence dates, which notifications should exist | Foundation |
-| `Persistence` | `@Model` types, versioned schemas and migrations, use cases, the duplicate cleanup step | Domain, SwiftData |
+| `Persistence` | `@Model` types, versioned schemas and migrations, use cases, the duplicate cleanup step | Domain, Foundation, SwiftData, os |
 | `Services` | Notifications, App Lock (from 1.5), iCloud account status, per-device settings | Domain, Persistence, UserNotifications, LocalAuthentication, CloudKit |
 | `DesignSystem` | Components, styles and design tokens, with no knowledge of the domain | SwiftUI |
 | `Features` | Screens, drafts, the router | Domain, Persistence, Services, DesignSystem, SwiftUI |

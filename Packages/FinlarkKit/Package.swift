@@ -15,6 +15,8 @@ let mainActorSettings: [SwiftSetting] = sharedSettings + [.defaultIsolation(Main
 
 let package = Package(
     name: "FinlarkKit",
+    // NFR-004: English and Spanish. Each module with user-facing text has its own String Catalog.
+    defaultLocalization: "en",
     platforms: [.iOS(.v26)],
     products: [
         .library(name: "Domain", targets: ["Domain"]),
@@ -25,7 +27,12 @@ let package = Package(
     ],
     targets: [
         .target(name: "Domain", swiftSettings: sharedSettings),
-        .target(name: "Persistence", dependencies: ["Domain"], swiftSettings: mainActorSettings),
+        .target(
+            name: "Persistence",
+            dependencies: ["Domain"],
+            resources: [.process("Resources")],
+            swiftSettings: mainActorSettings
+        ),
         .target(name: "Services", dependencies: ["Domain", "Persistence"], swiftSettings: mainActorSettings),
         .target(name: "DesignSystem", swiftSettings: mainActorSettings),
         .target(

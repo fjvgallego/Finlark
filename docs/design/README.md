@@ -50,7 +50,7 @@ A tab bar with Home, History and Settings, with screens pushed from them and she
 ## Default categories
 
 Appendix A of the [requirements](../requirements/v1.md#appendix-a-default-categories) leaves icons and colors to UI
-design. These are the explorations' proposals. *To confirm.*
+design. The owner confirmed these in FIN-24.
 
 | Category | SF Symbol | Color |
 |---|---|---|
