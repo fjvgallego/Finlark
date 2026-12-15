@@ -1,7 +1,8 @@
 # ADR-0016: The data model grows slice by slice, with one currency on the account
 
 Status: **Accepted** (2026-11-24) · Ticket: FIN-59 · Requirements: C-3, C-4, NFR-005, NFR-010, A-01, A-07 ·
-Supersedes: [ADR-0012](0012-v1-data-model.md) · Refines: [ADR-0005](0005-money-storage.md)
+Supersedes: [ADR-0012](0012-v1-data-model.md) · Refines: [ADR-0005](0005-money-storage.md) ·
+Refined by: [ADR-0017](0017-encrypted-fields.md)
 
 ## Context
 

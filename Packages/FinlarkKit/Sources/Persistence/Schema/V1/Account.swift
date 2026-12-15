@@ -5,14 +5,14 @@ import SwiftData
 extension SchemaV1 {
     @Model
     public final class Account {
-        public internal(set) var id = UUID()
-        public internal(set) var createdAt = Date.distantPast
+        @Attribute(.allowsCloudEncryption) public internal(set) var id = UUID()
+        @Attribute(.allowsCloudEncryption) public internal(set) var createdAt = Date.distantPast
         // ADR-0004: "account.default" for the account created at onboarding.
-        public internal(set) var seedKey: String?
-        public internal(set) var name = ""
+        @Attribute(.allowsCloudEncryption) public internal(set) var seedKey: String?
+        @Attribute(.allowsCloudEncryption) public internal(set) var name = ""
         // ADR-0016: the home currency. Every amount is in it.
-        public internal(set) var currencyCode = ""
-        public internal(set) var startingBalanceMinorUnits: Int64 = 0
+        @Attribute(.allowsCloudEncryption) public internal(set) var currencyCode = ""
+        @Attribute(.allowsCloudEncryption) public internal(set) var startingBalanceMinorUnits: Int64 = 0
 
         init(id: UUID = UUID(), createdAt: Date, seedKey: String?, name: String, startingBalance: Money)
             throws(MoneyError)

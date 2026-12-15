@@ -59,6 +59,8 @@ it's built, and can change earlier ones freely until 1.0 ships ([ADR-0016](adr/0
   ([ADR-0013](adr/0013-gregorian-days.md)).
 - Everything the screens show that can be calculated (balance, spending, statuses, pending items, projections) is
   calculated, not stored.
+- Every stored property is end-to-end encrypted in iCloud with `.allowsCloudEncryption`
+  ([ADR-0017](adr/0017-encrypted-fields.md)).
 
 ### Reading
 
@@ -95,9 +97,10 @@ Every monthly calculation goes through Domain's period type, so a custom month s
 
 ### Sync and the store
 
-- From v1.0 the store lives in an App Group container and syncs to the CloudKit private database
-  ([ADR-0009](adr/0009-store-location.md)). Until FIN-20 moves it there and turns on CloudKit, the store is at
-  SwiftData's default location and doesn't sync.
+- The store lives in the App Group container `group.com.fjvgallego.Finlark` and syncs to the CloudKit private
+  database in the container `iCloud.com.fjvgallego.Finlark`. The app target names both on the `ModelConfiguration`,
+  and shows `StoreUnavailableScreen` when the App Group container can't be opened
+  ([ADR-0009](adr/0009-store-location.md), [ADR-0018](adr/0018-icloud-capability.md)).
 - Pending items are calculated from recurring templates, not stored. Occurrence records (confirm and skip) are keyed by
   the template's ID and the occurrence date, and duplicates are cleaned up the same way on every device. Default data
   has a seed key, and two setups meeting through iCloud lead to the ONB-005 choice, never a silent merge
@@ -136,7 +139,7 @@ measurement shows that it must ([ADR-0006](adr/0006-concurrency.md)).
 |---|---|
 | Domain unit tests | Every rule, including the requirements' own examples |
 | Draft and router tests | Draft validation, which screen a route opens |
-| Persistence integration tests | Use cases, the duplicate cleanup step, migrations, on an in-memory store |
+| Persistence integration tests | Use cases, the duplicate cleanup step, migrations, on an in-memory store, and the encryption rule on the schema ([ADR-0017](adr/0017-encrypted-fields.md)) |
 | UI smoke tests | Onboarding, add an expense, set a plan, confirm a pending item |
 | Manual, before each release | iCloud sync, notifications, accessibility and appearance, and a run on iOS 26, because CI tests on iOS 27 |
 
@@ -191,6 +194,4 @@ Check these in every code review:
 ## Not decided yet
 
 - How the app picks up data written by extensions (v3.0, v3.2).
-- Which fields are end-to-end encrypted in iCloud. Decided when CloudKit sync is set up, before 1.0 ships
-  ([ADR-0016](adr/0016-data-model-per-slice.md)).
 - How NFR-008 is measured (10,000 transactions).

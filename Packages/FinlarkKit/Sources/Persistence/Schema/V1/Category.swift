@@ -5,15 +5,15 @@ import SwiftData
 extension SchemaV1 {
     @Model
     public final class Category {
-        public internal(set) var id = UUID()
-        public internal(set) var createdAt = Date.distantPast
+        @Attribute(.allowsCloudEncryption) public internal(set) var id = UUID()
+        @Attribute(.allowsCloudEncryption) public internal(set) var createdAt = Date.distantPast
         // ADR-0004: for example "category.expense.groceries". nil for a category the user creates.
-        public internal(set) var seedKey: String?
-        public internal(set) var name = ""
-        public internal(set) var kind = ""
+        @Attribute(.allowsCloudEncryption) public internal(set) var seedKey: String?
+        @Attribute(.allowsCloudEncryption) public internal(set) var name = ""
+        @Attribute(.allowsCloudEncryption) public internal(set) var kind = ""
         // An SF Symbol name.
-        public internal(set) var symbol = ""
-        public internal(set) var color = ""
+        @Attribute(.allowsCloudEncryption) public internal(set) var symbol = ""
+        @Attribute(.allowsCloudEncryption) public internal(set) var color = ""
 
         init(
             id: UUID = UUID(),
