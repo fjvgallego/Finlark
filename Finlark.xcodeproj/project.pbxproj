@@ -25,9 +25,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		09A620023093C000009DFD58 /* FinlarkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinlarkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		09A60FB83093A2A8009DFD58 /* Finlark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Finlark.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		09A61F303093B000009DFD58 /* FinlarkKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FinlarkKit; path = Packages/FinlarkKit; sourceTree = "<group>"; };
+		09A620023093C000009DFD58 /* FinlarkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinlarkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -41,11 +41,6 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		09A620033093C000009DFD58 /* FinlarkUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = FinlarkUITests;
-			sourceTree = "<group>";
-		};
 		09A60FBA3093A2A8009DFD58 /* Finlark */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -54,14 +49,14 @@
 			path = Finlark;
 			sourceTree = "<group>";
 		};
+		09A620033093C000009DFD58 /* FinlarkUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FinlarkUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		09A620043093C000009DFD58 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			files = (
-			);
-		};
 		09A60FB53093A2A8009DFD58 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -70,6 +65,11 @@
 				09A61F023093B000009DFD58 /* Services in Frameworks */,
 				09A61F033093B000009DFD58 /* DesignSystem in Frameworks */,
 				09A61F043093B000009DFD58 /* Features in Frameworks */,
+			);
+		};
+		09A620043093C000009DFD58 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -184,12 +184,12 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		09A620063093C000009DFD58 /* Resources */ = {
+		09A60FB63093A2A8009DFD58 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
 		};
-		09A60FB63093A2A8009DFD58 /* Resources */ = {
+		09A620063093C000009DFD58 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -197,12 +197,12 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		09A620053093C000009DFD58 /* Sources */ = {
+		09A60FB43093A2A8009DFD58 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
 			);
 		};
-		09A60FB43093A2A8009DFD58 /* Sources */ = {
+		09A620053093C000009DFD58 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
 			);
@@ -344,6 +344,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Finlark/Finlark.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = MJWN87DYML;
@@ -376,6 +377,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Finlark/Finlark.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = MJWN87DYML;
