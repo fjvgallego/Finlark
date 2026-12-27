@@ -35,7 +35,7 @@ A tab bar with Home, History and Settings, with screens pushed from them and she
 
 | Screen | Chosen | Requirements | Key decisions | Status |
 |---|---|---|---|---|
-| Home | **Marsh** | HOM-001…003, HOM-005…007 | A segmented control (Month \| Categories) switches the view. The month view has a scrubbable category bar. | Chosen |
+| Home | **Marsh** | HOM-001…003, HOM-005…007 | A segmented control (Month \| Categories) switches the view. The month view has a scrubbable category bar. Quick add is a "+" in the toolbar of Home and History: a tap adds an expense, and a long press also offers income (HOM-007). | Chosen |
 | Add & edit | **Dunlin** | TRX-001…003; 2.0 (withdrawn SPL-001…004, SPL-010) | The four most used categories stay on top, and the rest sit in a thin bar that expands in place. A category picked from the bar moves into the first slot. The split has people chips, the mode and the By item table (2.0). The date has no time. | Chosen. Split parts in 2.0 |
 | Transaction detail | **Birch** | TRX-004, TRX-006; 2.0 (withdrawn SPL-005…009, SPL-011) | One line per friend with a ring that fills as they pay. Tapping a friend opens a sheet with their repayments (swipe to edit or delete), *Mark as paid* and *Record part*. Edit turns the tiles into Dunlin's fields in place. | Chosen. Split parts in 2.0 |
 | History | **Lyra** | TRX-005 | Every month in one scroll. Each month's glass bar pins to the top with its difference, income and spending. The title's menu narrows to one month. Chips filter by type and category. | Chosen |
