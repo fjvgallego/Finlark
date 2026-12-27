@@ -124,6 +124,8 @@ A tab bar with Home, History and Settings, with one navigation stack per tab. An
 Environment owns the selected tab, each tab's path and the presented sheet ([ADR-0008](adr/0008-navigation.md)).
 
 - Every pushed screen is a `Route` case, and every modal is a `Sheet` case. Destinations are built in one place.
+- Screens navigate only by calling the router, never with `NavigationLink`. Tappable rows that open a screen share one
+  row style for their look and accessibility ([ADR-0019](adr/0019-navigation-through-the-router.md)).
 - The tab bar shows only on each tab's root screen.
 - Notification taps, and later App Intents and Spotlight, open screens through the router's `open(_:)`. Services
   reports taps as plain values, and the app target turns them into routes.
@@ -188,7 +190,8 @@ Check these in every code review:
    ([ADR-0013](adr/0013-gregorian-days.md)).
 5. Monthly calculations go through Domain's period type.
 6. After v1.0 ships, schema changes only add record types and fields.
-7. Every pushed screen is a `Route` case, and screens don't hide the tab bar themselves.
+7. Every pushed screen is a `Route` case. Screens navigate by calling the router, and don't hide the tab bar
+   themselves.
 8. Only Services imports UserNotifications, LocalAuthentication or CloudKit.
 9. `@unchecked Sendable`, `nonisolated(unsafe)` and `@preconcurrency` come with a comment saying why they're safe.
 
