@@ -14,6 +14,7 @@ change in the same commits as the code they describe.
 | [adr/](adr/README.md) | Architecture Decision Records: why the architecture is the way it is |
 | [technical/coding-style.md](technical/coding-style.md) | How Swift is written: design principles, functional style, formatting, naming, SwiftUI, localization, accessibility, logging, tests |
 | [technical/git-workflow.md](technical/git-workflow.md) | Branches, commits, review before committing, pull requests and their descriptions, merging |
+| [technical/cloudkit-checks.md](technical/cloudkit-checks.md) | Checks run by hand on the CloudKit development container, and their results |
 
 ## Coming next
 

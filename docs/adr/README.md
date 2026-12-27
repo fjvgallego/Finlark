@@ -20,3 +20,5 @@ How ADRs are written: [ADR-0015](0015-adrs-for-hard-to-reverse-decisions.md).
 | [0014](0014-append-only-currency-table.md) | The currency table is append-only and leaves out fund codes | Accepted |
 | [0015](0015-adrs-for-hard-to-reverse-decisions.md) | ADRs record only decisions that are hard to reverse | Accepted |
 | [0016](0016-data-model-per-slice.md) | The data model grows slice by slice, with one currency on the account | Accepted |
+| [0017](0017-encrypted-fields.md) | Every attribute is end-to-end encrypted in iCloud | Accepted |
+| [0018](0018-icloud-capability.md) | The iCloud capability with one CloudKit container, and remote notifications | Accepted |
