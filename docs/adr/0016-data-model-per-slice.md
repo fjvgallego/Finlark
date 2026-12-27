@@ -42,8 +42,8 @@ Refined by: [ADR-0017](0017-encrypted-fields.md)
 Option 2 in both cases.
 
 - ADR-0012 is superseded. The v1.0 schema is still `SchemaV1`, a `VersionedSchema` in Persistence. Each slice adds or
-  changes the entities its feature needs, and decides them then. The `FIN-19-schema-v1-models` branch, written from
-  ADR-0012, is kept as a reference and isn't merged.
+  changes the entities its feature needs, and decides them then. The `archive/FIN-19-schema-v1-models` branch,
+  written from ADR-0012, is kept as a reference and isn't merged.
 - These rules apply to every entity:
   - Every entity has `id: UUID`, set when it's created and never changed, and `createdAt: Date`.
   - Every relationship is optional and has an inverse. Delete rules are *Nullify* or *Cascade*, never *Deny*, and a rule
