@@ -11,6 +11,26 @@
         }
       }
     },
+    "Add Expense" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir gasto"
+          }
+        }
+      }
+    },
+    "Add Income" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir ingreso"
+          }
+        }
+      }
+    },
     "All Currencies" : {
       "localizations" : {
         "es" : {
@@ -37,6 +57,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Categories" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categorías"
           }
         }
       }
@@ -131,6 +161,28 @@
         }
       }
     },
+    "History" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial"
+          }
+        }
+      },
+      "comment" : "Tab name."
+    },
+    "Home" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio"
+          }
+        }
+      },
+      "comment" : "Tab name."
+    },
     "How much is in your account now?" : {
       "localizations" : {
         "es" : {
@@ -192,6 +244,28 @@
       },
       "comment" : "Switch that makes the starting balance negative."
     },
+    "Plan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
+          }
+        }
+      },
+      "comment" : "Title of the screen with the monthly plan."
+    },
+    "Recurring" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recurrentes"
+          }
+        }
+      },
+      "comment" : "Title of the screen with recurring income and expenses."
+    },
     "Results" : {
       "localizations" : {
         "es" : {
@@ -231,6 +305,17 @@
           }
         }
       }
+    },
+    "Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        }
+      },
+      "comment" : "Tab name."
     },
     "Shows every currency." : {
       "localizations" : {
@@ -303,6 +388,17 @@
           }
         }
       }
+    },
+    "This screen is coming soon." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pantalla llegará pronto."
+          }
+        }
+      },
+      "comment" : "Shown on a temporary screen until it's built."
     },
     "What you spend" : {
       "localizations" : {
