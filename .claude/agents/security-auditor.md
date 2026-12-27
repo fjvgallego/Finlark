@@ -27,9 +27,9 @@ touching the areas below, read the requirement or ADR cited before judging.
 - **App Lock (from 1.5, [roadmap](../../docs/roadmap.md#15-app-lock)):** when App Lock is enabled, there's no way
   into the app without authenticating, and the app-switcher snapshot is obscured. On an iPhone without a passcode the
   app opens without asking and App Lock is disabled: that's intended, not a bypass. LocalAuthentication is only used in Services.
-- **iCloud encryption:** every stored property is end-to-end encrypted
-  ([ADR-0017](../../docs/adr/0017-encrypted-fields.md)). Flag one that isn't marked `.allowsCloudEncryption`, because
-  a field's encryption can't change once the CloudKit schema is in production.
+- **iCloud encryption:** every attribute is end-to-end encrypted
+  ([ADR-0017](../../docs/adr/0017-encrypted-fields.md)). Flag an attribute that isn't marked `.allowsCloudEncryption`,
+  because a field's encryption can't change once the CloudKit schema is in production.
 - **Data deletion:** SEC-003 removes all local data and the app's iCloud data and returns to onboarding. It also
   resets the per-device settings on that device ([ADR-0010](../../docs/adr/0010-per-device-settings.md)).
 - **Storage:** nothing sensitive in `UserDefaults`, which holds only per-device settings (ADR-0010).

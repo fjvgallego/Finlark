@@ -1,6 +1,6 @@
 # ADR-0018: The iCloud capability with one CloudKit container, and remote notifications
 
-Status: **Accepted** (2026-12-15) · Ticket: FIN-20 · Requirements: SYN-001
+Status: **Accepted** (2026-12-15) · Ticket: FIN-20 · Requirements: SYN-001, C-5, NFR-006
 
 ## Context
 
@@ -9,6 +9,8 @@ Status: **Accepted** (2026-12-15) · Ticket: FIN-20 · Requirements: SYN-001
 - SwiftData syncs only when the app has the iCloud capability with a CloudKit container.
 - CloudKit tells a device about changes made on another device with a silent push notification. Without the Remote
   notifications background mode, the app picks up those changes only when it next fetches them.
+- Finlark has no network use except CloudKit (C-5, NFR-006). CloudKit's silent pushes travel over APNs and count as
+  CloudKit's network use.
 - Adding a capability or entitlement needs an ADR ([ADR-0015](0015-adrs-for-hard-to-reverse-decisions.md)).
 
 ## Options considered
@@ -33,6 +35,7 @@ Option 1.
 
 - The container's identifier can't change once it holds users' data: a new container starts empty.
 - The CloudKit schema is created in the development environment as the app saves records. Deploying it to production
-  belongs to the v1.0 Release epic.
+  is part of releasing v1.0 (FIN-57).
+- Every archive for distribution must have `aps-environment` set to `production`. FIN-57's release checks confirm it.
 - Push Notifications doesn't ask the user for permission, because silent pushes show nothing. Local due notifications
   ask for permission as NTF-004 says, when that slice is built.

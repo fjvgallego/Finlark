@@ -6,15 +6,12 @@ import Testing
 struct CloudEncryptionTests {
     @Test("ADR-0017: every attribute is encrypted in iCloud")
     func encryptsEveryAttribute() {
-        let schema = Schema(versionedSchema: SchemaV1.self)
-
-        for entity in schema.entities {
-            for attribute in entity.attributes {
-                #expect(
-                    attribute.options.contains(.allowsCloudEncryption),
-                    "\(entity.name).\(attribute.name) isn't encrypted"
-                )
-            }
+        let unencrypted = Schema(versionedSchema: SchemaV1.self).entities.flatMap { entity in
+            entity.attributes
+                .filter { !$0.options.contains(.allowsCloudEncryption) }
+                .map { "\(entity.name).\($0.name)" }
         }
+
+        #expect(unencrypted.isEmpty, "Not encrypted: \(unencrypted)")
     }
 }

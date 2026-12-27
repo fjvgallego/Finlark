@@ -13,7 +13,8 @@ Refines: [ADR-0016](0016-data-model-per-slice.md)
   fields keep standard iCloud protection, where Apple holds the keys, even for users who turn on Advanced Data
   Protection.
 - If the user resets their iCloud Keychain, which happens when they lose access to it and all its recovery methods,
-  Apple can't recover the encrypted iCloud data. The store on the device isn't affected.
+  Apple can't recover the encrypted iCloud data. The reset itself doesn't change the store on the device. What sync
+  does to it afterwards hasn't been checked yet.
 - CloudKit can't index or query encrypted fields on its servers. Finlark queries only on the device, through SwiftData.
 - Finlark is private by design ([vision](../vision.md)), and the data is the user's finances.
 
@@ -26,14 +27,16 @@ Refines: [ADR-0016](0016-data-model-per-slice.md)
 3. **Every field that describes the user's data, except `id`, `createdAt`, `seedKey`, `sortIndex` and enumeration
    raw values.** Amounts, currencies and names are protected. Once transactions exist, though, an unencrypted kind and
    creation date would show when the user records money coming in or going out.
-4. **Every attribute.** Nothing about the user's data is readable by Apple, and the rule has no exceptions to keep up to
-   date. After an iCloud Keychain reset, the iCloud copy of every attribute can't be read.
+4. **Every attribute.** Apple can read no attribute value, and the rule has no exceptions to keep up to date. Record
+   metadata stays readable: CloudKit's own timestamps, record types, record counts and relationships. After an iCloud
+   Keychain reset, the iCloud copy of every attribute can't be read.
 
 ## Decision
 
 Option 4.
 
-- Every stored property is marked `@Attribute(.allowsCloudEncryption)`.
+- Every attribute, meaning every stored property that isn't a relationship, is marked
+  `@Attribute(.allowsCloudEncryption)`.
 - Relationships aren't encrypted: `.allowsCloudEncryption` applies only to attributes.
 - A Persistence test fails when an attribute isn't encrypted.
 - The CloudKit schema isn't deployed to production until the iCloud Keychain reset check in
@@ -42,6 +45,6 @@ Option 4.
 ## Consequences
 
 - Each slice applies the rule to the properties it adds, and the test catches a missed one.
-- After an iCloud Keychain reset, nothing in iCloud can be read. What sync then does to the store on the device needs a
-  test Apple ID, which is now needed before the v1.0 release.
+- After an iCloud Keychain reset, no attribute in iCloud can be read. What sync then does to the store on the device
+  needs a test Apple ID, which is now needed before the v1.0 release.
 - Encryption costs nothing on the device, where every query runs.

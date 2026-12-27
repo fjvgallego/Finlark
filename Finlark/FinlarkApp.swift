@@ -45,7 +45,8 @@ struct FinlarkApp: App {
         }
     }
 
-    // ADR-0009, ADR-0018: the store lives in the App Group container and syncs to the CloudKit private database.
+    // ADR-0009, SYN-001: the store lives in the App Group container and syncs to the CloudKit private database.
+    // ADR-0018: both are named here.
     private static func makeConfiguration() -> ModelConfiguration? {
         if usesInMemoryStore {
             return ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
