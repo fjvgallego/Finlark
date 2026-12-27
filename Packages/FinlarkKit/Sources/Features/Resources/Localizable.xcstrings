@@ -1,16 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Account" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuenta"
-          }
-        }
-      }
-    },
     "Add Expense" : {
       "localizations" : {
         "es" : {
@@ -121,16 +111,6 @@
         }
       }
     },
-    "Expense categories" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categorías de gastos"
-          }
-        }
-      }
-    },
     "Finlark Can't Open Your Data" : {
       "localizations" : {
         "es" : {
@@ -193,32 +173,12 @@
         }
       }
     },
-    "Income categories" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categorías de ingresos"
-          }
-        }
-      }
-    },
     "Leave it empty to start from zero. You can correct it later in Settings." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déjalo vacío para empezar desde cero. Puedes corregirlo más adelante en Ajustes."
-          }
-        }
-      }
-    },
-    "Name" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre"
           }
         }
       }
@@ -449,17 +409,6 @@
           }
         }
       }
-    },
-    "Your Setup" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu configuración"
-          }
-        }
-      },
-      "comment" : "Title of a temporary screen that shows what onboarding saved."
     },
     "Yours alone" : {
       "localizations" : {

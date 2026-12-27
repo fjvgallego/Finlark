@@ -8,6 +8,8 @@ import os
 struct FinlarkApp: App {
     private let container: ModelContainer?
     private let completeOnboarding: CompleteOnboarding?
+    // The app target owns the router, because it turns notification taps into routes (ADR-0008).
+    @State private var router = Router()
 
     private static let logger = Logger(subsystem: "com.fjvgallego.Finlark", category: "Store")
     private static let appGroup = "group.com.fjvgallego.Finlark"
@@ -25,6 +27,7 @@ struct FinlarkApp: App {
                 RootScreen()
                     .modelContainer(container)
                     .environment(\.completeOnboarding, completeOnboarding)
+                    .environment(router)
             } else {
                 StoreUnavailableScreen()
             }

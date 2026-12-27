@@ -22,8 +22,8 @@ the iCloud Keychain reset check has passed ([ADR-0017](../adr/0017-encrypted-fie
    `CD_Account` or `CD_Category` is encrypted. Relationship fields, and the fields and record types SwiftData adds
    itself, such as `CD_entityName`, aren't.
 3. On a second device signed in to the same iCloud account, install the debug build and wait on the first onboarding
-   step without tapping. Once the records arrive, the app leaves onboarding and shows `SetupSummaryScreen` with the
-   same currency, starting balance and categories.
+   step without tapping. Once the records arrive, the app leaves onboarding and shows the tab bar. Once Settings is
+   built, check there that the currency, starting balance and categories match the first device's.
 
 ## Store after an iCloud Keychain reset
 
