@@ -113,6 +113,9 @@ that state stays at the edges.
 - System components first, then DesignSystem's. Colors, fonts, spacing and corner radii come from DesignSystem, never
   literals in Features.
 - Fonts scale with Dynamic Type: text styles or DesignSystem fonts, never fixed sizes.
+- A reusable component doesn't pad itself or its content. The caller adds the padding, so the same component can
+  also go edge to edge. A page layout such as `CenteredPage` isn't a component: it fills the screen and sets the
+  page's margins.
 - In a view builder, a blank line separates views at the same level, so each one reads on its own. A view's modifiers
   stay attached to it, with no blank line:
 
