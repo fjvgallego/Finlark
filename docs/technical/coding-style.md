@@ -78,10 +78,10 @@ that state stays at the edges.
     `Components/`;
   - each step of a multi-step flow has its own folder in `Pages/` (`Pages/Currency/`), holding the page, any sheet
     opened from it (even when the screen presents it), and their subviews in its own `Components/`.
-- A subview goes in its own file, nested in an extension of the screen, page or sheet it belongs to, and so does a
-  subview's own subview (`OnboardingScreen+BackButton.swift`, used by `TopBar`). The file is named
-  `Parent+Subview.swift` (`OnboardingScreen+TopBar.swift`). Its name leaves out what the parent's name already
-  says (`TopBar`, not `OnboardingTopBar`). A view that several pages share is a top-level type in the feature's
+- A subview goes in its own file, nested in an extension of the screen, page, sheet or component it belongs to, and so
+  does a subview's own subview (`OnboardingScreen+BackButton.swift`, used by `TopBar`). The file is named
+  `Parent+Subview.swift` (`OnboardingScreen+TopBar.swift`). Its name leaves out what the parent's name already says
+  (`TopBar`, not `OnboardingTopBar`). A view that several pages share is a top-level type in the feature's
   `Components/`.
 - `// MARK: -` separates the sections of a long file.
 
@@ -153,6 +153,8 @@ NFR-003:
 - Charts provide an accessibility summary and an audio graph.
 - Animations respect Reduce Motion.
 - A row that reads as one item combines its children for VoiceOver.
+- Decoration that VoiceOver skips, such as the wordmark's bird or a soft icon, stops growing at the largest standard
+  text size (`.dynamicTypeSize(...DynamicTypeSize.xxxLarge)`), so the text keeps the room.
 
 ## Comments
 
