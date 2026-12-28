@@ -1,7 +1,7 @@
 # ADR-0008: Navigation
 
 Status: **Accepted** (2026-11-03) · Ticket: FIN-10 · Requirements: HOM-003, HOM-004, NTF-001, NTF-002, SEC-001,
-NFR-011
+NFR-011 · Refined by: [ADR-0019](0019-navigation-through-the-router.md)
 
 ## Context
 

@@ -2,7 +2,7 @@ import Persistence
 import SwiftData
 import SwiftUI
 
-// Onboarding until an account exists, then what onboarding saved. FIN-22 replaces the summary with the tab bar.
+// Onboarding until an account exists, then the tab bar.
 public struct RootScreen: View {
     @Query private var accounts: [Account]
 
@@ -10,11 +10,11 @@ public struct RootScreen: View {
 
     public var body: some View {
         Group {
-            if let account = accounts.first {
-                SetupSummaryScreen(account: account)
-                    .transition(.opacity)
-            } else {
+            if accounts.isEmpty {
                 OnboardingScreen()
+            } else {
+                AppShellScreen()
+                    .transition(.opacity)
             }
         }
         .animation(.smooth(duration: 0.4), value: accounts.isEmpty)

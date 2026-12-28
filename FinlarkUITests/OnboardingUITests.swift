@@ -7,7 +7,7 @@ final class OnboardingUITests: XCTestCase {
     }
 
     @MainActor
-    func testOnboardingCreatesAccountAndCategories() {
+    func testOnboardingEndsOnTheTabBar() {
         let app = XCUIApplication()
         app.launchArguments = ["-inMemoryStore", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -23,8 +23,8 @@ final class OnboardingUITests: XCTestCase {
         startingBalance.typeText("1250.50")
         app.buttons["onboarding.done"].tap()
 
-        XCTAssertTrue(app.staticTexts["Main account"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["$1,250.50"].exists)
-        XCTAssertTrue(app.staticTexts["Groceries"].exists)
+        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["History"].exists)
+        XCTAssertTrue(app.tabBars.buttons["Settings"].exists)
     }
 }

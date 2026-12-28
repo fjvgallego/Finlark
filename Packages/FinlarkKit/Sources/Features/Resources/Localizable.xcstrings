@@ -1,12 +1,22 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Account" : {
+    "Add Expense" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuenta"
+            "value" : "Añadir gasto"
+          }
+        }
+      }
+    },
+    "Add Income" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir ingreso"
           }
         }
       }
@@ -37,6 +47,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Categories" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categorías"
           }
         }
       }
@@ -91,16 +111,6 @@
         }
       }
     },
-    "Expense categories" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categorías de gastos"
-          }
-        }
-      }
-    },
     "Finlark Can't Open Your Data" : {
       "localizations" : {
         "es" : {
@@ -131,6 +141,28 @@
         }
       }
     },
+    "History" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial"
+          }
+        }
+      },
+      "comment" : "Tab name."
+    },
+    "Home" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio"
+          }
+        }
+      },
+      "comment" : "Tab name."
+    },
     "How much is in your account now?" : {
       "localizations" : {
         "es" : {
@@ -141,32 +173,12 @@
         }
       }
     },
-    "Income categories" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categorías de ingresos"
-          }
-        }
-      }
-    },
     "Leave it empty to start from zero. You can correct it later in Settings." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déjalo vacío para empezar desde cero. Puedes corregirlo más adelante en Ajustes."
-          }
-        }
-      }
-    },
-    "Name" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre"
           }
         }
       }
@@ -191,6 +203,28 @@
         }
       },
       "comment" : "Switch that makes the starting balance negative."
+    },
+    "Plan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
+          }
+        }
+      },
+      "comment" : "Title of the screen with the monthly plan."
+    },
+    "Recurring" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recurrentes"
+          }
+        }
+      },
+      "comment" : "Title of the screen with recurring income and expenses."
     },
     "Results" : {
       "localizations" : {
@@ -231,6 +265,17 @@
           }
         }
       }
+    },
+    "Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        }
+      },
+      "comment" : "Tab name."
     },
     "Shows every currency." : {
       "localizations" : {
@@ -304,6 +349,17 @@
         }
       }
     },
+    "This screen is coming soon." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pantalla llegará pronto."
+          }
+        }
+      },
+      "comment" : "Shown on a temporary screen until it's built."
+    },
     "What you spend" : {
       "localizations" : {
         "es" : {
@@ -353,17 +409,6 @@
           }
         }
       }
-    },
-    "Your Setup" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu configuración"
-          }
-        }
-      },
-      "comment" : "Title of a temporary screen that shows what onboarding saved."
     },
     "Yours alone" : {
       "localizations" : {

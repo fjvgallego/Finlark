@@ -9,6 +9,7 @@
     struct PreviewStore<Content: View>: View {
         private let container: ModelContainer?
         private let content: Content
+        @State private var router = Router()
 
         init(isOnboardingComplete: Bool = false, @ViewBuilder content: () -> Content) {
             let container = try? ModelContainer(
@@ -29,6 +30,7 @@
                 content
                     .modelContainer(container)
                     .environment(\.completeOnboarding, CompleteOnboarding(context: container.mainContext))
+                    .environment(router)
             } else {
                 Text(verbatim: "The preview store couldn't be created.")
             }
