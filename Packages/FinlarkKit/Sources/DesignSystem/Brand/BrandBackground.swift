@@ -6,7 +6,10 @@ public struct BrandBackground: View {
 
     public var body: some View {
         LinearGradient(
-            colors: [.indigo, Color.indigo.mix(with: .teal, by: 0.4).mix(with: .black, by: 0.2)],
+            colors: [
+                BrandColor.primary,
+                BrandColor.primary.mix(with: BrandColor.secondary, by: 0.4).mix(with: .black, by: 0.2),
+            ],
             startPoint: .top,
             endPoint: .bottom
         )
