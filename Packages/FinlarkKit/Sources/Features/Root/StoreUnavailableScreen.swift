@@ -1,3 +1,4 @@
+import DesignSystem
 import SwiftUI
 
 // Shown when the store can't be opened at launch.
@@ -20,6 +21,7 @@ public struct StoreUnavailableScreen: View {
                 bundle: .module
             )
         }
+        .tintedBackdrop()
     }
 }
 
