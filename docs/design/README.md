@@ -11,9 +11,9 @@ Items marked *To confirm* are drafts waiting for the owner.
 
 ## Look
 
-- **Marsh's look** everywhere except onboarding and the lock screen: a tinted backdrop, glass tiles, soft icons and
-  avatars (tinted rounded squares instead of the system look), and the system's Liquid Glass for buttons and controls
-  (NFR-002).
+- **Marsh's look** everywhere except onboarding and the lock screen: a tinted backdrop, glass tiles, soft icons and,
+  from 2.0, avatars (tinted rounded squares instead of the system look), and the system's Liquid Glass for buttons
+  and controls (NFR-002).
 - **The brand:** a full-bleed indigo gradient with the Finlark mark and wordmark in white, the same in light and dark.
   Onboarding, the lock screen and the app icon share it.
 - **Font family:** a custom family is planned. *To confirm:* which one. Until then, system text styles.
