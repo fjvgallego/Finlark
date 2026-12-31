@@ -1,13 +1,21 @@
 # Git workflow
 
-How work moves from a ticket to `main`. Finlark uses one short-lived branch per ticket, merged into `main` through a
-pull request.
+How work moves from a ticket to `main`. Finlark uses short-lived branches, one per ticket or per upkeep change, merged
+into `main` through a pull request.
 
 ## Branches
 
 - Every ticket gets its own branch from an up-to-date `main`, named `FIN-n-short-description` (for example
   `FIN-10-architecture-adrs`). For a request without a ticket, suggest creating one under the story or epic it belongs
-  to, and name the branch after it once the owner agrees.
+  to, and name the branch after it once the owner agrees, unless it's an upkeep change.
+- Each release has an upkeep task in the Agent workflow epic (FIN-60), such as "Upkeep: v1.0". It takes changes to
+  AGENTS.md, `.claude/`, `.github/` and `docs/` that don't need an ADR or change a requirement, such as editing a
+  skill. Larger ones get their own ticket in that epic. The task stays open, out of sprints, until the release ships,
+  and has one branch at a time:
+  - When a change comes up and the branch doesn't exist, it's created from an up-to-date `main`.
+  - When the owner confirms a change is complete, it gets its own pull request, opened as described in
+    [Pull requests and merging](#pull-requests-and-merging), even when it took several commits.
+  - Once that pull request merges, the branch is deleted, on GitHub and locally, so the next change starts from `main`.
 - Nobody commits to `main` directly. It only receives squash merges from pull requests.
 - Branches that are never meant to be merged, such as design explorations, are kept as archives.
 
@@ -55,5 +63,5 @@ When a branch is ready:
 Agents push only when the owner asks. They never push to `main`, never force-push, and never rewrite history that has
 been pushed: changes after a push are new commits.
 
-Only the owner merges. Pull requests are squash merged, so `main` has one commit per ticket. The squash message keeps
-the ticket key and lists the branch's commits.
+Only the owner merges. Pull requests are squash merged, so `main` has one commit per pull request. The squash
+message keeps the ticket key and lists the branch's commits.

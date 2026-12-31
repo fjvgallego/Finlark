@@ -17,7 +17,9 @@ the changes. If they didn't, stop and hand the change over as
 ## 2. Check the branch and the tree
 
 - You're on a `FIN-n-…` branch, never `main`. If you're on `main`, stop. Suggest the ticket's branch,
-  or for work without a ticket, a new ticket and a branch named after it.
+  or for work without a ticket, the release's upkeep task if it's an upkeep change
+  ([git-workflow.md](../../../docs/technical/git-workflow.md#branches)), or else a new ticket and a branch named
+  after it.
 - Run `git status` and `git diff --staged`. If something is already staged that isn't part of this change, ask before
   going on.
 
